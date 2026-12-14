@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bumi Wijaya Group — Mockup C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F2F5FA; --sheet:#FFFFFF; --grid:#DCE4F2; --blue:#1E4FB8; --ink:#0C1B33; --ink-2:#4A5873; --signal:#FF6B1A;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --sans:"Barlow",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html[lang=id] .en, html[lang=en] .id{display:none}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--sans);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px}
+a{color:inherit}
+:focus-visible{outline:2px dashed var(--signal);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.03em}
+.label{font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.ph{background:#FFE3D1;color:#8A3A0A;padding:0 4px}
+
+header .wrap{display:flex;align-items:center;gap:28px;padding-block:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo b{font:800 1.5rem/1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.logo span{display:block;font:500 .65rem var(--mono);color:var(--ink-2);letter-spacing:.12em}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;font:600 1.05rem var(--cond);text-transform:uppercase;letter-spacing:.06em}
+nav a:hover{color:var(--blue)}
+.lang{display:flex;border:1.5px solid var(--ink)}
+.lang button{font:500 .75rem var(--mono);border:0;background:var(--sheet);padding:5px 10px;cursor:pointer;color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 1.05rem var(--cond);text-transform:uppercase;letter-spacing:.06em;padding:12px 22px;text-decoration:none;background:var(--signal);color:#1A0B00;border:0;cursor:pointer}
+.btn:hover{background:#FF8440}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* hero */
+.hero{padding-block:40px 72px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero h1{font:800 clamp(3rem,7vw,5.6rem)/.9 var(--cond);text-transform:uppercase;margin:14px 0 22px;text-wrap:balance}
+.hero h1 .b{color:var(--blue)}
+.hero p{font-size:1.15rem;color:var(--ink-2);max-width:46ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.drawing{background:var(--sheet);border:1.5px solid var(--ink);margin:0}
+.drawing svg{display:block;width:100%;height:auto}
+.drawing .t-ink{fill:var(--ink)} .drawing .t-blue{fill:var(--blue)}
+.titleblock{display:grid;grid-template-columns:1.4fr 1.4fr 1fr;border-top:1.5px solid var(--ink)}
+.titleblock div{padding:8px 12px;border-left:1px solid var(--ink)}
+.titleblock div:first-child{border-left:0}
+.titleblock small{display:block;font:500 .6rem var(--mono);letter-spacing:.1em;color:var(--ink-2);text-transform:uppercase}
+.titleblock b{font:700 1rem var(--cond);text-transform:uppercase}
+@media (prefers-reduced-motion:no-preference){
+  .draw .s{stroke-dasharray:900;stroke-dashoffset:0;animation:draw 1.8s ease-out both}
+  @keyframes draw{from{stroke-dashoffset:900}}
+}
+
+section{padding-block:0 56px}
+.sheet{background:var(--sheet);border:1.5px solid var(--ink)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1.5px solid var(--ink);padding:10px 18px;flex-wrap:wrap}
+.sheet-head h2{font:800 clamp(1.8rem,3.6vw,2.6rem)/1 var(--cond);text-transform:uppercase;margin:0}
+
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr}
+.about .txt{padding:28px;border-right:1.5px solid var(--ink)}
+.about .txt p{margin:0 0 14px;color:var(--ink-2);max-width:60ch}
+.about .txt p.lead{font:700 1.7rem/1.15 var(--cond);text-transform:uppercase;color:var(--ink)}
+.spec{margin:0;display:grid;grid-template-columns:auto 1fr}
+.spec dt,.spec dd{margin:0;padding:12px 18px;border-bottom:1px solid var(--grid)}
+.spec dt{font:500 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding-top:15px}
+.spec dd{font:600 1.05rem var(--sans)}
+.spec dd.n{font:800 1.8rem/1 var(--cond);color:var(--blue)}
+.spec > :nth-last-child(-n+2){border-bottom:0}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr)}
+.svc article{padding:24px;border-right:1px solid var(--grid);display:flex;flex-direction:column;gap:10px}
+.svc article:last-child{border-right:0}
+.svc svg{height:56px;width:auto;align-self:flex-start}
+.svc h3{font:700 1.5rem/1 var(--cond);text-transform:uppercase;margin:4px 0 0}
+.svc p{margin:0;color:var(--ink-2);font-size:.95rem}
+.svc .items{margin-top:auto;font:400 .74rem var(--mono);color:var(--blue);border-top:1px dashed var(--grid);padding-top:10px}
+
+/* vision */
+.vm{display:grid;grid-template-columns:1fr 1fr}
+.vm .v{padding:28px;background:var(--ink);color:#fff;display:flex;flex-direction:column;gap:14px}
+.vm .v .label{color:#9FB3DA}
+.vm .v p{font:700 clamp(1.7rem,3vw,2.4rem)/1.1 var(--cond);text-transform:uppercase;margin:0}
+.vm .v em{font-style:normal;color:var(--signal)}
+.vm ol{margin:0;padding:0;list-style:none;counter-reset:m}
+.vm li{counter-increment:m;display:grid;grid-template-columns:44px 1fr;padding:12px 18px;border-bottom:1px solid var(--grid)}
+.vm li:last-child{border:0}
+.vm li::before{content:"M" counter(m);font:500 .78rem var(--mono);color:var(--blue);padding-top:3px}
+
+.proc{display:grid;grid-template-columns:repeat(4,1fr)}
+.step{padding:22px;border-right:1px solid var(--grid)}
+.step:last-child{border-right:0}
+.step .n{font:800 2.6rem/1 var(--cond);color:var(--blue)}
+.step b{display:block;font:700 1.25rem var(--cond);text-transform:uppercase;margin:8px 0 4px}
+.step p{margin:0;color:var(--ink-2);font-size:.93rem}
+
+.clients{display:grid;grid-template-columns:repeat(4,1fr)}
+.clients span{padding:18px;border-right:1px solid var(--grid);border-bottom:1px solid var(--grid);font:700 1.05rem var(--cond);text-transform:uppercase;letter-spacing:.03em;color:var(--ink-2)}
+.clients span:nth-child(4n){border-right:0}
+.clients span:nth-last-child(-n+4){border-bottom:0}
+
+.contact{display:grid;grid-template-columns:1.2fr 1fr}
+.contact .l{padding:28px;border-right:1.5px solid var(--ink)}
+.contact .l h3{font:800 clamp(2rem,4vw,3rem)/.95 var(--cond);text-transform:uppercase;margin:0 0 14px}
+.contact .l p{color:var(--ink-2);margin:0 0 22px;max-width:44ch}
+
+footer{padding-block:0 48px}
+footer .sheet{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 18px}
+
+@media (max-width:920px){
+  .hero .wrap,.about,.vm,.contact{grid-template-columns:1fr}
+  .about .txt,.contact .l{border-right:0;border-bottom:1.5px solid var(--ink)}
+  .svc,.proc,.clients{grid-template-columns:repeat(2,1fr)}
+  .svc article,.step{border-bottom:1px solid var(--grid)}
+  .svc article:nth-child(2n),.step:nth-child(2n){border-right:0}
+  .clients span:nth-child(n){border-right:1px solid var(--grid);border-bottom:1px solid var(--grid)}
+  .clients span:nth-child(2n){border-right:0}
+}
+@media (max-width:560px){
+  .svc,.proc{grid-template-columns:1fr}
+  .svc article,.step{border-right:0}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="#fff" stroke="#0C1B33" stroke-width="1.5"/><path d="M9 10h22M9 30h22M20 10v20" stroke="#1E4FB8" stroke-width="4"/></svg>
+    <div><b>Bumi Wijaya Group</b><span>STEEL · BUILDING MATERIAL · BALI</span></div>
+  </a>
+  <nav><ul>
+    <li><a href="#tentang"><span class="id">Tentang</span><span class="en">About</span></a></li>
+    <li><a href="#layanan"><span class="id">Layanan</span><span class="en">Services</span></a></li>
+    <li><a href="#visi"><span class="id">Visi &amp; Misi</span><span class="en">Vision</span></a></li>
+    <li><a href="#kontak"><span class="id">Kontak</span><span class="en">Contact</span></a></li>
+  </ul></nav>
+  <div class="lang" role="group" aria-label="Language"><button data-setlang="id">ID</button><button data-setlang="en">EN</button></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="label"><span class="id">Supplier material &amp; alat berat · Bali</span><span class="en">Materials &amp; equipment supplier · Bali</span></span>
+    <h1><span class="id">Di balik setiap <span class="b">bangunan yang kokoh.</span></span><span class="en">Behind every <span class="b">solid build.</span></span></h1>
+    <p><span class="id">Bumi Wijaya Group mendampingi kontraktor, developer, dan pemilik rumah di Bali — dengan material berkualitas, alat berat, dan pengiriman yang bisa diandalkan, dari pondasi sampai atap.</span><span class="en">Bumi Wijaya Group supports contractors, developers and homeowners in Bali — with quality materials, heavy equipment and reliable delivery, from foundation to roof.</span></p>
+    <div class="cta">
+      <a class="btn" href="#kontak"><span class="id">Hubungi Kami</span><span class="en">Contact Us</span></a>
+      <a class="btn line" href="#tentang"><span class="id">Tentang Kami</span><span class="en">About Us</span></a>
+    </div>
+  </div>
+
+  <figure class="drawing">
+    <svg class="draw" viewBox="0 0 520 330" role="img" aria-label="Elevation drawing of a building frame">
+      <g fill="none" stroke="#0C1B33" stroke-width="2.2">
+        <path class="s" d="M70 120L250 56L430 120"/>
+        <path class="s" d="M80 120h340M80 205h340"/>
+        <path class="s" d="M95 120v165M250 120v165M405 120v165"/>
+        <path class="s" d="M80 285h340"/>
+        <rect class="s" x="80" y="285" width="30" height="16"/><rect class="s" x="235" y="285" width="30" height="16"/><rect class="s" x="390" y="285" width="30" height="16"/>
+      </g>
+      <line x1="20" y1="285" x2="500" y2="285" stroke="#0C1B33" stroke-width="1" stroke-dasharray="8 4"/>
+      <g stroke="#1E4FB8" stroke-width="1" fill="none">
+        <line x1="40" y1="56" x2="40" y2="301"/><line x1="34" y1="56" x2="66" y2="56"/><line x1="34" y1="301" x2="66" y2="301"/>
+        <path d="M330 86l60-28h40"/><path d="M405 165l30 0h30"/><path d="M300 205l40-30h120"/><path d="M265 295l40 20h150"/>
+      </g>
+      <g font-family="DM Mono, monospace" font-size="11" class="t-blue">
+        <text x="394" y="52" class="id">ATAP</text><text x="394" y="52" class="en">ROOF</text>
+        <text x="440" y="160" class="id">KOLOM</text><text x="440" y="160" class="en">COLUMN</text>
+        <text x="344" y="170" class="id">BALOK &amp; PELAT</text><text x="344" y="170" class="en">BEAM &amp; SLAB</text>
+        <text x="310" y="310" class="id">PONDASI</text><text x="310" y="310" class="en">FOOTING</text>
+      </g>
+    </svg>
+    <div class="titleblock">
+      <div><small><span class="id">Proyek</span><span class="en">Project</span></small><b><span class="id">Proyek Anda</span><span class="en">Your project</span></b></div>
+      <div><small><span class="id">Mitra</span><span class="en">Partner</span></small><b>Bumi Wijaya Group</b></div>
+      <div><small><span class="id">Wilayah</span><span class="en">Area</span></small><b>Bali</b></div>
+    </div>
+  </figure>
+</div></section>
+
+<section id="tentang"><div class="wrap"><div class="sheet">
+  <div class="sheet-head"><h2><span class="id">Tentang Kami</span><span class="en">About Us</span></h2><span class="label">BWG / 01</span></div>
+  <div class="about">
+    <div class="txt">
+      <p class="lead"><span class="id">Kualitas material adalah pondasi utama sebuah pembangunan.</span><span class="en">Material quality is the foundation of every build.</span></p>
+      <p><span class="id">Bumi Wijaya Group bergerak di bidang penyediaan besi, baja, material bangunan, readymix, dan alat berat. Kami melayani proyek konstruksi, industri, dan komersial, hingga kebutuhan perorangan.</span><span class="en">Bumi Wijaya Group supplies steel, building materials, ready-mix concrete and heavy equipment. We serve construction, industrial and commercial projects, as well as private builders.</span></p>
+      <p><span class="id">Dengan stok yang terjaga, sistem distribusi yang efisien, dan tim yang responsif, kami menjadi mitra yang bisa diandalkan — cepat, tepat, dan terpercaya.</span><span class="en">With reliable stock, efficient distribution and a responsive team, we're a partner you can rely on — fast, accurate and trustworthy.</span></p>
+    </div>
+    <dl class="spec">
+      <dt><span class="id">Berdiri</span><span class="en">Founded</span></dt><dd><span class="ph">[<span class="id">tahun</span><span class="en">year</span>]</span></dd>
+      <dt><span class="id">Kantor</span><span class="en">Office</span></dt><dd><span class="ph">[<span class="id">lokasi</span><span class="en">location</span>]</span>, Bali</dd>
+      <dt><span class="id">Klien</span><span class="en">Clients</span></dt><dd class="n">50+</dd>
+      <dt><span class="id">Layanan</span><span class="en">Services</span></dt><dd class="n">4</dd>
+      <dt><span class="id">Wilayah</span><span class="en">Coverage</span></dt><dd><span class="id">Seluruh Bali</span><span class="en">All of Bali</span></dd>
+    </dl>
+  </div>
+</div></div></section>
+
+<section id="layanan"><div class="wrap"><div class="sheet">
+  <div class="sheet-head"><h2><span class="id">Apa yang Kami Lakukan</span><span class="en">What We Do</span></h2><span class="label">BWG / 02</span></div>
+  <div class="svc">
+    <article><svg viewBox="0 0 100 56" fill="none" stroke="#1E4FB8" stroke-width="1.6"><path d="M6 14h88M6 28h88M6 42h88"/><circle cx="20" cy="28" r="10"/></svg><h3><span class="id">Supply Material</span><span class="en">Material Supply</span></h3><p><span class="id">Material struktur dari merek terpercaya, stok selalu siap.</span><span class="en">Structural materials from trusted brands, always in stock.</span></p><span class="items"><span class="id">Besi beton · wiremesh · baja profil · semen</span><span class="en">Rebar · mesh · steel sections · cement</span></span></article>
+    <article><svg viewBox="0 0 100 56" fill="none" stroke="#1E4FB8" stroke-width="1.6"><ellipse cx="46" cy="24" rx="26" ry="14" transform="rotate(-12 46 24)"/><circle cx="24" cy="48" r="6"/><circle cx="78" cy="48" r="6"/><path d="M4 48h14M30 48h42M84 48h12V32H74"/></svg><h3>Readymix</h3><p><span class="id">Beton siap pakai sesuai mutu rencana, dikirim dengan truk mixer.</span><span class="en">Ready-mixed concrete to your specified grade, by mixer truck.</span></p><span class="items">Readymix · concrete pump</span></article>
+    <article><svg viewBox="0 0 100 56" fill="none" stroke="#1E4FB8" stroke-width="1.6"><path d="M6 42h48v-14H16zM54 34l18-24 20 8-6 12"/><rect x="6" y="42" width="48" height="8" rx="4"/></svg><h3><span class="id">Sewa Alat Berat</span><span class="en">Equipment Rental</span></h3><p><span class="id">Unit siap kerja dengan operator untuk pekerjaan tanah dan konstruksi.</span><span class="en">Ready units with operators for earthworks and construction.</span></p><span class="items">Excavator · dump truck · roller</span></article>
+    <article><svg viewBox="0 0 100 56" fill="none" stroke="#1E4FB8" stroke-width="1.6"><path d="M4 14h56v28H4zM60 24h20l12 10v8H60z"/><circle cx="20" cy="46" r="6"/><circle cx="78" cy="46" r="6"/></svg><h3><span class="id">Kirim ke Lokasi</span><span class="en">Site Delivery</span></h3><p><span class="id">Armada sendiri, jadwal kirim dikonfirmasi sebelumnya.</span><span class="en">Our own fleet, delivery slots confirmed in advance.</span></p><span class="items"><span class="id">Seluruh Bali</span><span class="en">All of Bali</span></span></article>
+  </div>
+</div></div></section>
+
+<section id="visi"><div class="wrap"><div class="sheet">
+  <div class="sheet-head"><h2><span class="id">Visi &amp; Misi</span><span class="en">Vision &amp; Mission</span></h2><span class="label">BWG / 03</span></div>
+  <div class="vm">
+    <div class="v"><span class="label"><span class="id">Visi</span><span class="en">Vision</span></span>
+      <p><span class="id">Menjadi <em>one stop solution</em> penyedia material bangunan terpercaya di Bali dan sekitarnya.</span><span class="en">To be the trusted <em>one-stop solution</em> for building materials in Bali and beyond.</span></p></div>
+    <ol>
+      <li><span><span class="id">Material bangunan lengkap, dari struktur hingga finishing.</span><span class="en">Complete building materials, from structure to finishing.</span></span></li>
+      <li><span><span class="id">Kualitas produk yang terjamin.</span><span class="en">Guaranteed product quality.</span></span></li>
+      <li><span><span class="id">Harga kompetitif dan transparan.</span><span class="en">Competitive, transparent pricing.</span></span></li>
+      <li><span><span class="id">Pelayanan cepat, responsif, dan profesional.</span><span class="en">Fast, responsive, professional service.</span></span></li>
+      <li><span><span class="id">Pengiriman tepat waktu.</span><span class="en">On-time delivery.</span></span></li>
+      <li><span><span class="id">Hubungan jangka panjang melalui kepercayaan.</span><span class="en">Long-term relationships built on trust.</span></span></li>
+    </ol>
+  </div>
+</div></div></section>
+
+<section><div class="wrap"><div class="sheet">
+  <div class="sheet-head"><h2><span class="id">Cara Kami Bekerja</span><span class="en">How We Work</span></h2><span class="label">BWG / 04</span></div>
+  <div class="proc">
+    <div class="step"><span class="n">1</span><b><span class="id">Konsultasi</span><span class="en">Consult</span></b><p><span class="id">Kami pelajari kebutuhan, jadwal, dan lokasi proyek Anda.</span><span class="en">We learn your project's needs, schedule and location.</span></p></div>
+    <div class="step"><span class="n">2</span><b><span class="id">Penawaran</span><span class="en">Quote</span></b><p><span class="id">Harga tertulis yang jelas per item.</span><span class="en">A clear, itemised written price.</span></p></div>
+    <div class="step"><span class="n">3</span><b><span class="id">Pengiriman</span><span class="en">Delivery</span></b><p><span class="id">Material sampai di lokasi sesuai jadwal.</span><span class="en">Materials arrive on site as scheduled.</span></p></div>
+    <div class="step"><span class="n">4</span><b><span class="id">Pendampingan</span><span class="en">Support</span></b><p><span class="id">Kami tetap siap sampai proyek selesai.</span><span class="en">We stay on hand until the job is done.</span></p></div>
+  </div>
+</div></div></section>
+
+<section><div class="wrap"><div class="sheet">
+  <div class="sheet-head"><h2><span class="id">Dipercaya Oleh</span><span class="en">Trusted By</span></h2><span class="label">BWG / 05</span></div>
+  <div class="clients">
+    <span>PT Nindya Karya</span><span>Anantara Dragon</span><span>Hidden City Ubud</span><span>Ciputra Beach Club</span>
+    <span>Ulu District</span><span>Lumbung Architect</span><span>Zen Melasti</span><span>PT PCA Land</span>
+  </div>
+</div></div></section>
+
+<section id="kontak"><div class="wrap"><div class="sheet">
+  <div class="sheet-head"><h2><span class="id">Kontak</span><span class="en">Contact</span></h2><span class="label">BWG / 06</span></div>
+  <div class="contact">
+    <div class="l">
+      <h3><span class="id">Mari bangun bersama.</span><span class="en">Let's build together.</span></h3>
+      <p><span class="id">Ceritakan proyek Anda — tim kami siap membantu Senin–Sabtu, 09:00–17:00 WITA.</span><span class="en">Tell us about your project — our team is here Mon–Sat, 09:00–17:00 WITA.</span></p>
+      <a class="btn" href="#">WhatsApp</a>
+    </div>
+    <dl class="spec">
+      <dt>WhatsApp</dt><dd><span class="ph">+62 8xx-xxxx-xxxx</span></dd>
+      <dt>Email</dt><dd><span class="ph">[email]</span></dd>
+      <dt><span class="id">Alamat</span><span class="en">Address</span></dt><dd><span class="ph">[<span class="id">alamat kantor</span><span class="en">office address</span>]</span></dd>
+      <dt><span class="id">Jam buka</span><span class="en">Hours</span></dt><dd><span class="id">Sen–Sab</span><span class="en">Mon–Sat</span> 09–17 WITA</dd>
+    </dl>
+  </div>
+</div></div></section>
+
+<footer><div class="wrap"><div class="sheet">
+  <b style="font:800 1.2rem var(--cond);text-transform:uppercase">Bumi Wijaya Group</b>
+  <span class="mono">© 2026 · <span class="id">Mitra material bangunan di Bali</span><span class="en">Building materials partner in Bali</span></span>
+</div></div></footer>
+
+<script src="lang.js"></script>
+</body>
+</html>
